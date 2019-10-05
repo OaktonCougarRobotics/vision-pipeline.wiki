@@ -83,4 +83,4 @@ Done with cap.set(cv::CAP_PROP_AUTO_EXPOSURE,1)
 Preforming cap.set(cv::CAP_PROP_EXPOSURE,5)
 Done with cap.set(cv::CAP_PROP_EXPOSURE,5)
 ```
-Looks a lot better. Still having issues with width, that's next to test.
+That fixed the exposure issue and also fixed the framerate issue, even if there's no apparent framerate error.

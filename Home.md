@@ -35,6 +35,52 @@ you can test fps by running
 ```
 $ make run | pv -r --line-mode > /dev/null
 ```
-FPS must be applied in a sudo shell script and in the opencv settings (as far as current testing shows)
+There's a couple things that need to be configured outside of opencv for some reason.
 
-
+Running on a fresh camera config, with opencv settings applied: (commit 2e65768)
+```
+Preforming cap.set(cv::CAP_PROP_FRAME_WIDTH,544)
+cap.set(cv::CAP_PROP_FRAME_WIDTH,544) is not supported by the video backend
+Done with cap.set(cv::CAP_PROP_FRAME_WIDTH,544)
+Preforming cap.set(cv::CAP_PROP_FRAME_HEIGHT,960)
+Done with cap.set(cv::CAP_PROP_FRAME_HEIGHT,960)
+Preforming cap.set(cv::CAP_PROP_FPS,20)
+Done with cap.set(cv::CAP_PROP_FPS,20)
+Preforming cap.set(cv::VIDEOWRITER_PROP_QUALITY,10)
+VIDEOIO ERROR: V4L2: setting property #1 is not supported
+Done with cap.set(cv::VIDEOWRITER_PROP_QUALITY,10)
+Preforming cap.set(cv::CAP_PROP_CONTRAST,5)
+Done with cap.set(cv::CAP_PROP_CONTRAST,5)
+Preforming cap.set(cv::CAP_PROP_SHARPNESS,50)
+VIDEOIO ERROR: V4L2: setting property #20 is not supported
+Done with cap.set(cv::CAP_PROP_SHARPNESS,50)
+Preforming cap.set(cv::CAP_PROP_AUTO_EXPOSURE,1)
+Done with cap.set(cv::CAP_PROP_AUTO_EXPOSURE,1)
+Preforming cap.set(cv::CAP_PROP_EXPOSURE,5)
+VIDIOC_S_CTRL: Input/output error
+cap.set(cv::CAP_PROP_EXPOSURE,5) is not supported by the video backend
+Done with cap.set(cv::CAP_PROP_EXPOSURE,5)
+```
+After running `./setup_camera.sh`
+```
+Preforming cap.set(cv::CAP_PROP_FRAME_WIDTH,544)
+cap.set(cv::CAP_PROP_FRAME_WIDTH,544) is not supported by the video backend
+Done with cap.set(cv::CAP_PROP_FRAME_WIDTH,544)
+Preforming cap.set(cv::CAP_PROP_FRAME_HEIGHT,960)
+Done with cap.set(cv::CAP_PROP_FRAME_HEIGHT,960)
+Preforming cap.set(cv::CAP_PROP_FPS,20)
+Done with cap.set(cv::CAP_PROP_FPS,20)
+Preforming cap.set(cv::VIDEOWRITER_PROP_QUALITY,10)
+VIDEOIO ERROR: V4L2: setting property #1 is not supported
+Done with cap.set(cv::VIDEOWRITER_PROP_QUALITY,10)
+Preforming cap.set(cv::CAP_PROP_CONTRAST,5)
+Done with cap.set(cv::CAP_PROP_CONTRAST,5)
+Preforming cap.set(cv::CAP_PROP_SHARPNESS,50)
+VIDEOIO ERROR: V4L2: setting property #20 is not supported
+Done with cap.set(cv::CAP_PROP_SHARPNESS,50)
+Preforming cap.set(cv::CAP_PROP_AUTO_EXPOSURE,1)
+Done with cap.set(cv::CAP_PROP_AUTO_EXPOSURE,1)
+Preforming cap.set(cv::CAP_PROP_EXPOSURE,5)
+Done with cap.set(cv::CAP_PROP_EXPOSURE,5)
+```
+Looks a lot better. Still having issues with width, that's next to test.
